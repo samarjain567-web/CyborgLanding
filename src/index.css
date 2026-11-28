@@ -1,0 +1,185 @@
+@import './styles/variables.css';
+
+/* Strict Baseline Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important; /* Zero rounded corners per Swiss industrial manual spec */
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--canvas-paper);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--canvas-paper);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  transition: background-color 0.25s var(--ease-mechanical), color 0.25s var(--ease-mechanical);
+}
+
+/* Hairline Grid Overlay (Paper print alignment rules) */
+.blueprint-paper-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    linear-gradient(to right, var(--hairline-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline-rule) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.45;
+}
+
+/* Swiss Editorial Typography Classes */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Structural Rules & Layout Containers */
+.manual-container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.rule-solid {
+  border: 0;
+  height: 1px;
+  background-color: var(--hairline-strong);
+  width: 100%;
+}
+
+.rule-hairline {
+  border: 0;
+  height: 1px;
+  background-color: var(--hairline-rule);
+  width: 100%;
+}
+
+/* Tactile Mechanical Button */
+.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--canvas-paper);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-tactile);
+  cursor: pointer;
+  transition: transform 0.08s var(--ease-mechanical), box-shadow 0.08s var(--ease-mechanical), background 0.15s;
+  text-decoration: none;
+  user-select: none;
+}
+
+.tactile-btn:hover {
+  background: var(--surface-panel);
+}
+
+.tactile-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px var(--hairline-strong);
+}
+
+.tactile-btn-primary {
+  background: var(--ink-primary);
+  color: var(--canvas-paper);
+  border-color: var(--ink-primary);
+}
+
+.tactile-btn-primary:hover {
+  background: #262624;
+  color: var(--canvas-paper);
+}
+
+.tactile-btn-accent {
+  background: var(--accent-orange);
+  color: #FFFFFF;
+  border-color: var(--hairline-strong);
+}
+
+.tactile-btn-accent:hover {
+  background: var(--accent-orange-dim);
+}
+
+/* Precision Stamp & Label Badges */
+.serial-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stamp-box {
+  border: 1px solid var(--hairline-strong);
+  padding: 0.15rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  background: var(--canvas-paper);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.stamp-box-accent {
+  background: var(--accent-orange);
+  color: #FFFFFF;
+  border-color: var(--hairline-strong);
+}
+
+/* Custom Scrollbar for Swiss Manual */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas-paper);
+  border-left: 1px solid var(--hairline-rule);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+}
+
+/* Focus States */
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}

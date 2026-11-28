@@ -1,0 +1,54 @@
+:root {
+  /* Tactical Swiss Editorial Palette */
+  --canvas-paper: #F4F3EF;
+  --surface-panel: #EAE8E1;
+  --surface-elevated: #DFDCD3;
+  --hairline-rule: #D6D3CB;
+  --hairline-strong: #111111;
+  
+  --ink-primary: #111111;
+  --ink-secondary: #57554E;
+  --ink-muted: #848177;
+  --ink-faint: #B5B2A8;
+
+  /* Functional Industrial Accent */
+  --accent-orange: #FF4500; /* International Signal Orange */
+  --accent-orange-dim: #E03D00;
+  --accent-green-tactile: #1B8A44;
+
+  /* Typography */
+  --font-display: 'Syne', 'Archivo Black', -apple-system, sans-serif;
+  --font-display-alt: 'Archivo Black', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Layout & Measurements */
+  --header-height: 52px;
+  --max-width: 1360px;
+  --rule-width: 1px;
+
+  /* Mechanical Shadow & Movement */
+  --shadow-tactile: 3px 3px 0px #111111;
+  --shadow-tactile-sm: 2px 2px 0px #111111;
+  --shadow-tactile-lg: 5px 5px 0px #111111;
+  --ease-mechanical: cubic-bezier(0.2, 0, 0, 1);
+  --transition-snap: all 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Night Lab Polarity Mode (Matte Anodized Charcoal) */
+[data-theme="dark"] {
+  --canvas-paper: #141413;
+  --surface-panel: #1C1C1A;
+  --surface-elevated: #242421;
+  --hairline-rule: #2E2E2A;
+  --hairline-strong: #E5E3DC;
+
+  --ink-primary: #F4F3EF;
+  --ink-secondary: #A8A69E;
+  --ink-muted: #6B6960;
+  --ink-faint: #3E3D37;
+
+  --shadow-tactile: 3px 3px 0px #E5E3DC;
+  --shadow-tactile-sm: 2px 2px 0px #E5E3DC;
+  --shadow-tactile-lg: 5px 5px 0px #E5E3DC;
+}
